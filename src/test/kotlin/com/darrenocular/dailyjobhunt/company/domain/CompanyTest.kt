@@ -1,4 +1,4 @@
-package com.darrenocular.dailyjobhunt.domain.company
+package com.darrenocular.dailyjobhunt.company.domain
 
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.matchers.equals.shouldBeEqual

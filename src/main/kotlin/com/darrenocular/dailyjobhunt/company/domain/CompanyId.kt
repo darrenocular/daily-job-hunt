@@ -1,6 +1,6 @@
-package com.darrenocular.dailyjobhunt.domain.company
+package com.darrenocular.dailyjobhunt.company.domain
 
-import java.util.UUID
+import java.util.*
 
 @JvmInline
 value class CompanyId(val value: UUID) {

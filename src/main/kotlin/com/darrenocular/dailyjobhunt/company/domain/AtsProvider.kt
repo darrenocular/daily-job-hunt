@@ -1,4 +1,4 @@
-package com.darrenocular.dailyjobhunt.domain.company
+package com.darrenocular.dailyjobhunt.company.domain
 
 enum class AtsProvider {
     GREENHOUSE,

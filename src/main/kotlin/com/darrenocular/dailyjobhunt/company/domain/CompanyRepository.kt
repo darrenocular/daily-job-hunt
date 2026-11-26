@@ -1,8 +1,4 @@
-package com.darrenocular.dailyjobhunt.domain.company.repository
-
-import com.darrenocular.dailyjobhunt.domain.company.AtsBoard
-import com.darrenocular.dailyjobhunt.domain.company.Company
-import com.darrenocular.dailyjobhunt.domain.company.CompanyId
+package com.darrenocular.dailyjobhunt.company.domain
 
 interface CompanyRepository {
     fun findById(id: CompanyId): Company?
