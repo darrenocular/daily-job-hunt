@@ -1,10 +1,17 @@
 package com.darrenocular.dailyjobhunt.company.domain
 
+import com.darrenocular.dailyjobhunt.shared.Result
+import com.darrenocular.dailyjobhunt.shared.flatMap
+import com.darrenocular.dailyjobhunt.shared.map
+
 data class AtsBoard(
     val provider: AtsProvider,
-    val token: String,
+    val token: AtsToken,
 ) {
-    init {
-        require(token.isNotBlank()) { "AtsBoard token must not be blank" }
+    companion object {
+        fun parse(provider: String, token: String): Result<AtsBoard> =
+            AtsProvider.parse(provider).flatMap { p ->
+                AtsToken(token).map { t -> AtsBoard(p, t) }
+            }
     }
 }
