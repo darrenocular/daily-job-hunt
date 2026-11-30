@@ -24,3 +24,15 @@ inline fun <A, B> Outcome<A>.fold(onSuccess: (A) -> B, onFailure: (DomainError) 
         is Outcome.Success -> onSuccess(value)
         is Outcome.Failure -> onFailure(error)
     }
+
+// Unwraps Success, or lets caller return early with onFailure.
+inline fun <A> Outcome<A>.getOrElse(onFailure: (DomainError) -> Nothing): A = when (this) {
+    is Outcome.Success -> value
+    is Outcome.Failure -> onFailure(error)
+}
+
+// Unwraps Success, or throws an error for corrupt data from DB.
+fun <A> Outcome<A>.getOrThrowCorrupt(context: String): A = when (this) {
+    is Outcome.Success -> value
+    is Outcome.Failure -> throw IllegalStateException("Corrupt data in $context: ${error.message}")
+}
