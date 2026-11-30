@@ -1,5 +1,5 @@
 package com.darrenocular.dailyjobhunt.shared
 
-sealed interface DomainError {
+interface DomainError {
     val message: String
 }
