@@ -1,45 +1,42 @@
 package com.darrenocular.dailyjobhunt.company.domain
 
-import java.time.Instant
-import java.time.InstantSource
-
-data class Company(
+class Company private constructor(
     val id: CompanyId,
-    val name: String,
+    val name: CompanyName,
     val atsBoard: AtsBoard,
-    val createdAt: Instant = InstantSource.system().instant(),
-    val updatedAt: Instant = createdAt,
 ) {
-    init {
-        require(name.trim().isNotBlank()) { "Company name must not be blank" }
-    }
-
     companion object {
         fun create(
-            name: String,
+            name: CompanyName,
             atsBoard: AtsBoard,
-            id: CompanyId = CompanyId.generate(),
         ): Company = Company(
-            id = id,
-            name = name.trim(),
+            id = CompanyId.generate(),
+            name = name,
             atsBoard = atsBoard,
         )
+
+        fun rehydrate(
+            id: CompanyId,
+            name: CompanyName,
+            atsBoard: AtsBoard,
+        ): Company = Company(id, name, atsBoard)
     }
 
-    fun updateName(newName: String): Company {
-        val trimmed = newName.trim()
-        require(trimmed.isNotBlank()) { "Company name must not be blank" }
-        if (this.name == trimmed) return this
+    fun updateName(newName: CompanyName): Company =
+        if (name == newName) this
+        else Company(
+            id = id,
+            name = newName,
+            atsBoard = atsBoard,
+        )
 
-        return copy(name = trimmed, updatedAt = InstantSource.system().instant())
-    }
-
-
-    fun updateAtsBoard(newAtsBoard: AtsBoard): Company {
-        if (this.atsBoard == newAtsBoard) return this
-
-        return copy(atsBoard = newAtsBoard, updatedAt = InstantSource.system().instant())
-    }
+    fun updateAtsBoard(newAtsBoard: AtsBoard): Company =
+        if (newAtsBoard == atsBoard) this
+        else Company(
+            id = id,
+            name = name,
+            atsBoard = newAtsBoard,
+        )
 
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
