@@ -8,10 +8,10 @@ value class AtsToken private constructor(val value: String) {
 
     companion object {
         operator fun invoke(token: String): Outcome<AtsToken> {
-            val trimmed = token.trim()
-            return if (trimmed.isBlank()) Outcome.Failure(CompanyError.BlankAtsToken) else Outcome.Success(
+            val normalized = token.trim().lowercase()
+            return if (normalized.isBlank()) Outcome.Failure(CompanyError.BlankAtsToken) else Outcome.Success(
                 AtsToken(
-                    trimmed
+                    normalized
                 )
             )
         }
