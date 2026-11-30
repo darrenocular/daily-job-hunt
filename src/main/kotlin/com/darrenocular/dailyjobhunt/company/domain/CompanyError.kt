@@ -15,4 +15,12 @@ sealed interface CompanyError : DomainError {
         override val message =
             "Unknown ATS provider: $atsProvider. Supported: ${AtsProvider.entries.joinToString { it.name }}"
     }
+
+    data class AtsBoardAlreadyRegistered(val atsBoard: AtsBoard) : CompanyError {
+        override val message = "ATS board: '${atsBoard.provider}/${atsBoard.token}' is already registered"
+    }
+
+    data class CompanyNotFound(val id: CompanyId) : CompanyError {
+        override val message = "No company with id ${id.value} found"
+    }
 }
