@@ -24,3 +24,25 @@ CREATE TABLE IF NOT EXISTS public.job_posting (
 );
 
 CREATE INDEX idx_job_posting_country_code ON public.job_posting(country_code);
+
+-- Create trigger function for updated_at
+CREATE OR REPLACE FUNCTION public.set_updated_at() RETURNS TRIGGER
+    LANGUAGE plpgsql
+    AS $$
+BEGIN
+    NEW.updated_at = NOW();
+    RETURN NEW;
+END;
+$$;
+
+CREATE TRIGGER trg_company_set_updated_at
+    BEFORE UPDATE ON public.company
+    FOR EACH ROW
+    WHEN (OLD.* IS DISTINCT FROM NEW.*)
+    EXECUTE FUNCTION public.set_updated_at();
+
+CREATE TRIGGER trg_job_posting_set_updated_at
+    BEFORE UPDATE ON public.job_posting
+    FOR EACH ROW
+    WHEN (OLD.* IS DISTINCT FROM NEW.*)
+    EXECUTE FUNCTION public.set_updated_at();
