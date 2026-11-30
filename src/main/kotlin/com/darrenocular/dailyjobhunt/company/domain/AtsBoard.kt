@@ -1,6 +1,6 @@
 package com.darrenocular.dailyjobhunt.company.domain
 
-import com.darrenocular.dailyjobhunt.shared.Result
+import com.darrenocular.dailyjobhunt.shared.Outcome
 import com.darrenocular.dailyjobhunt.shared.flatMap
 import com.darrenocular.dailyjobhunt.shared.map
 
@@ -9,7 +9,7 @@ data class AtsBoard(
     val token: AtsToken,
 ) {
     companion object {
-        fun parse(provider: String, token: String): Result<AtsBoard> =
+        fun parse(provider: String, token: String): Outcome<AtsBoard> =
             AtsProvider.parse(provider).flatMap { p ->
                 AtsToken(token).map { t -> AtsBoard(p, t) }
             }
