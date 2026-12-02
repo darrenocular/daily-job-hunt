@@ -1,6 +1,6 @@
 package com.darrenocular.dailyjobhunt.company.application
 
-import com.darrenocular.dailyjobhunt.company.application.commands.RegisterCompanyCommand
+import com.darrenocular.dailyjobhunt.company.application.command.RegisterCompanyCommand
 import com.darrenocular.dailyjobhunt.company.domain.AtsBoard
 import com.darrenocular.dailyjobhunt.company.domain.Company
 import com.darrenocular.dailyjobhunt.company.domain.CompanyError
