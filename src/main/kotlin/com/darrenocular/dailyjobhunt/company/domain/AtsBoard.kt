@@ -10,8 +10,8 @@ data class AtsBoard(
 ) {
     companion object {
         fun parse(provider: String, token: String): Outcome<AtsBoard> =
-            AtsProvider.parse(provider).flatMap { p ->
-                AtsToken(token).map { t -> AtsBoard(p, t) }
+            AtsProvider.parse(provider).flatMap { provider ->
+                AtsToken.parse(token).map { token -> AtsBoard(provider, token) }
             }
     }
 }

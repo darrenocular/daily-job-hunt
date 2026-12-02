@@ -15,7 +15,7 @@ import org.junit.jupiter.params.provider.ValueSource
 class CompanyTest {
     private val defaultAtsBoard = AtsBoard.parse(provider = "GREENHOUSE", token = "test-company").shouldBeOk()
 
-    private fun companyName(value: String): CompanyName = CompanyName(value).shouldBeOk()
+    private fun companyName(value: String): CompanyName = CompanyName.parse(value).shouldBeOk()
 
     @Nested
     inner class Creation {
@@ -45,8 +45,8 @@ class CompanyTest {
 
         @ParameterizedTest
         @ValueSource(strings = ["", "   ", "\t\n"])
-        fun `CompanyName should fail with BlankName if the name is blank`(blankName: String) {
-            CompanyName(blankName).shouldBeFailure(CompanyError.BlankName)
+        fun `CompanyName parse should fail with BlankName if the name is blank`(blankName: String) {
+            CompanyName.parse(blankName).shouldBeFailure(CompanyError.BlankName)
         }
 
         @ParameterizedTest
