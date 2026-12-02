@@ -20,6 +20,10 @@ sealed interface CompanyError : DomainError {
         override val message = "ATS board: '${atsBoard.provider}/${atsBoard.token}' is already registered"
     }
 
+    data class InvalidCompanyId(val value: String) : CompanyError {
+        override val message = "'$value' is not a valid company id"
+    }
+
     data class CompanyNotFound(val id: CompanyId) : CompanyError {
         override val message = "No company with id ${id.value} found"
     }
