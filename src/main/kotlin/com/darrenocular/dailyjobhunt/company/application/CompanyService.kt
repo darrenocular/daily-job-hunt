@@ -15,7 +15,7 @@ import org.springframework.stereotype.Service
 class CompanyService(private val companyRepository: CompanyRepository) {
 
     fun register(command: RegisterCompanyCommand): Outcome<Company> {
-        val companyName = CompanyName(command.name).getOrElse { return Outcome.Failure(it) }
+        val companyName = CompanyName.parse(command.name).getOrElse { return Outcome.Failure(it) }
         val atsBoard = AtsBoard.parse(command.atsProvider, command.atsToken).getOrElse { return Outcome.Failure(it) }
 
         if (companyRepository.existsByAtsBoard(atsBoard)) {
