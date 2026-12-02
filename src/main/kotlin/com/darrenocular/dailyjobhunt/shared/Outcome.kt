@@ -12,13 +12,13 @@ inline fun <A, B> Outcome<A>.map(f: (A) -> B): Outcome<B> = when (this) {
     is Outcome.Failure -> this
 }
 
-// Same as `map` but for f() that returns a Result.
+// Same as `map` but for f() that returns an Outcome.
 inline fun <A, B> Outcome<A>.flatMap(f: (A) -> Outcome<B>): Outcome<B> = when (this) {
     is Outcome.Success -> f(value)
     is Outcome.Failure -> this
 }
 
-// Unwraps value in Result, handles it depending on its state.
+// Unwraps value in Outcome, handles it depending on its state.
 inline fun <A, B> Outcome<A>.fold(onSuccess: (A) -> B, onFailure: (DomainError) -> B): B =
     when (this) {
         is Outcome.Success -> onSuccess(value)

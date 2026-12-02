@@ -1,6 +1,6 @@
 package com.darrenocular.dailyjobhunt.shared
 
-import java.util.*
+import java.util.UUID
 
 private val UUID_FORMAT =
     Regex("^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
